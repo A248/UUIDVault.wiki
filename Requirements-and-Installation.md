@@ -1,7 +1,7 @@
 ## Requirements
 
-Java 8+
-A Spigot server
+* Java 8+
+* A Spigot server
 
 ## Installation
 
