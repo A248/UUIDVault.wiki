@@ -27,7 +27,7 @@ This may be used in the future when displayed to server admins. It's recommended
 public class MyPlugin extends JavaPlugin {
   public void onEnable() {
     // Notice we use "MyPlugin.class" and NOT "this"
-    UUIDVault.get().register(new MyResolver(), MyPlugin.class, 0, "MyResolverPlugin");
+    UUIDVault.get().register(new MyResolver(), MyPlugin.class, UUIDVaultPriority.NORMAL, "MyResolverPlugin");
   }
 }
 
