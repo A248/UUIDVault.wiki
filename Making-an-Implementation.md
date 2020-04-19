@@ -1,7 +1,37 @@
-To make an implementation, implement the `UUIDResolution` interface. This is very similar to UUIDVault's methods but the specifications are slightly different.
+To make a resolver implementation, implement the `UUIDResolution` interface. This is very similar to UUIDVault's methods but the specifications are slightly different. **Please take care and read the javadoc for the entire UUIDResolution class, and then for each method.**
 
-**Please take care and read the javadoc for the entire class, and then for each method.**
+After you have implemented the interface, you need to *register your implementation*. Just call UUIDVault#register(UUIDResolution, Class, byte, String). You will need to pass:
 
-The `#update(UUID, String, boolean)` method will be called if mutual updating is enabled in the config.yml. It is optional and will always be run asynchronously.
+A.) Your resolver
+B.) Your main plugin class. (you cannot have more than 1 resolver per plugin)
+C.) A byte-based default priority for your resolver
+D.) An optional user friendly name (your plugin's name is recommended)
 
-After you have implemented the interface, you need to *register your implementation*. Just call UUIDVault#register(UUIDResolution, JavaPlugin). You will need to provide the instance of your plugin as a parameter.
+**Main class**
+
+This is NOT the instance of your plugin. It is your plugin's class, e.g. `MyPlugin.class`
+
+**Priorities**
+
+In the future, if server admins desire, they will be able to configure the priority of their resolvers. If unconfigured, the default priority would be used.
+
+*Higher-priority resolvers are called first.* Currently, the default priority is all that matters, and there is no way to change priorities. If you don't know which default priority to use, 0 is fine.
+
+**Optional Display Name**
+
+This may be used in the future when displayed to server admins. It's recommended to use the unique name of your plugin.
+
+**Example for Spigot**
+
+```java
+public class MyPlugin extends JavaPlugin {
+  public void onEnable() {
+    // Notice we use "MyPlugin.class" and NOT "this"
+    UUIDVault.get().register(new MyResolver(), MyPlugin.class, 0, "MyResolverPlugin");
+  }
+}
+
+public class MyResolver implements UUIDResolution {
+  // implement!
+}
+```
