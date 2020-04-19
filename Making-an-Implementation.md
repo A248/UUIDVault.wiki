@@ -2,10 +2,10 @@ To make a resolver implementation, implement the `UUIDResolution` interface. Thi
 
 After you have implemented the interface, you need to *register your implementation*. Just call UUIDVault#register(UUIDResolution, Class, byte, String). You will need to pass:
 
-A.) Your resolver
-B.) Your main plugin class. (you cannot have more than 1 resolver per plugin)
-C.) A byte-based default priority for your resolver
-D.) An optional user friendly name (your plugin's name is recommended)
+1. Your resolver
+2. Your main plugin class. (you cannot have more than 1 resolver per plugin)
+3. A byte-based default priority for your resolver
+4. An optional user friendly name (your plugin's name is recommended)
 
 **Main class**
 
