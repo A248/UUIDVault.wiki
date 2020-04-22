@@ -7,9 +7,13 @@ After you have implemented the interface, you need to *register your implementat
 3. A byte-based default priority for your resolver
 4. An optional user friendly name (your plugin's name is recommended)
 
+**NOTICE**: *You should NOT query the Mojang API in your implementation.* If every resolver did this, the server would send several failed requests to the API and incur rate-limiting.
+
+Also, you do not need to lookup the name or uuid from the collection of online players or by using Bukkit.getPlayer – UUIDVault does this automatically.
+
 **Main class**
 
-This is NOT the instance of your plugin. It is your plugin's class, e.g. `MyPlugin.class`
+This is not the instance of your plugin. It is your plugin's class, e.g. `MyPlugin.class`
 
 **Priorities**
 
