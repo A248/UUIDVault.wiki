@@ -10,4 +10,4 @@
 3. Restart the server.
 4. (Optional) configure the plugin.
 
-There is very little configuration right now. The default config works absolutely fine.
+There is very little configuration. The default config is recommended and works absolutely fine.
