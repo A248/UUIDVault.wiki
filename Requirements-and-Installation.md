@@ -1,7 +1,7 @@
 ## Requirements
 
 * Java 8+
-* A server running:
+* A server running either:
   * Spigot, Paper, Glowstone, or any other Bukkit-compatible fork
   * BungeeCord, Waterfall, or a fork thereof
   * Sponge
