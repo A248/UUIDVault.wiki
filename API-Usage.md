@@ -25,7 +25,11 @@ Remember to replace {INSERT_LATEST_VERSION} with the latest version of UUIDVault
 
 ### Gradle
 
-I don't know Gradle, but I do know that you can add any Maven dependency using Gradle as well. There are plenty of tutorials about this.
+Follow the procedure for adding a maven dependency with gradle.
+
+## Javadocs
+
+The javadocs are attached to the maven artifact.
 
 ## Getting the instance
 
@@ -40,7 +44,7 @@ UUIDVault uuids = UUIDVault.get();
 
 ### Method 2
 
-If you refuse to use the singleton you can use the Bukkit ServicesManager.
+If you refuse to use the singleton you can use environment-specific service managers. For example, on Spigot:
 ```java
 UUIDVault uuids = getServer().getServicesManager().load(UUIDVault.class);
 ```
