@@ -67,3 +67,9 @@ If you are not familiar with CompletableFuture or thread safety, please read [Fu
 UUIDVault is completely thread-safe and may be called concurrently. Furthermore, UUIDVault itself will *NEVER* block the calling thread.
 
 However, some environment-specific APIs (e.g., the Bukkit API) are not thread safe. When this is the case, UUIDVault will skip checking online players and the offline player cache *IF* the call is made asynchronously. It is assumed that asynchronous callers will take it upon themselves to check these resources, at the calling code's discretion, on the main thread.
+
+### The Mojang API
+
+UUIDVault does not and never will query the Mojang API.
+
+If a caller desires to use the Mojang API, it should do so itself.
