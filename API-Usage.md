@@ -60,18 +60,4 @@ String name = UUIDVault.get().resolveImmediately(uuid);
 
 The #resolve(UUID) and #resolve(String) return `CompletableFuture`s. The CompletableFuture is a powerful addition to Java 8 which gives you lots of control over code execution in concurrent environments.
 
-A basic example of using CompletableFuture is as follows:
-
-```java
-// Player name to UUID
-UUIDVault.get().resolve(name).thenAccept((uuid) -> {
-  // do stuff here	
-});
-
-// UUID to player name
-UUIDVault.get().resolve(uuid).thenAccept((nameOfPlayer) -> {
-  // do stuff here
-});
-```
-
-For more information on thread safety, continue to [Futures and Thread Safety](https://github.com/A248/UUIDVault/wiki/Futures-and-Thread-Safety).
+If you are not familiar with CompletableFuture or thread safety, please read [Futures and Thread Safety](https://github.com/A248/UUIDVault/wiki/Futures-and-Thread-Safety).
