@@ -9,12 +9,17 @@ When a plugin requests a UUID for a name, UUIDVault will attempt to search, howe
 
 ### Explanation for Developers
 
-When you call one of the `resolve` methods, UUIDVault will initiate a search for a corresponding name or UUID. It will:
+It is important to distinguish between the methods of UUIDVault and the methods of the individual resolvers. Broadly, when you call a UUIDVault method, it will initiate a search using the resolvers' corresponding methods.
+
+When you call a `resolveImmediately` method from UUIDVault, it proceeds as folllows:
 
 1. Check online players to see if any player has the specified name or UUID.
 2. Check offline players to see if any offline player has the specified name or UUID. Not applicable on proxy servers.
-3. Check all resolvers' `resolveImmediately` methods. If any of these return nonnull to UUIDVault, UUIDVault will immediately return the result to you, as either a nonnull value or completed future.
-4. **[If requested]** Combine the results of resolver's `resolve` methods which return `CompletableFuture`s. The compound product of these resolvers is returned to you as a single CompletableFuture. The resolvers are free to use IO operations to find a mapping. The resolvers are checked sequentially to save resources; they are not queried in parallel (Otherwise, a call to UUIDVault would trigger a burst of thread creation from multiple resolvers). Thus, once a mapping is found by one resolver, further resolvers are not called.
+3. Check all resolvers' `resolveImmediately` methods. If any of these find a name or UUID, UUIDVault will immediately return the result to you.
+
+When you call a `resolve` method which returns a CompletableFuture, UUIDVault first conducts steps 1-3. If it finds a name or UUID, you will receive a completed future. Otherwise, there is an additional step:
+
+4. Check and combine the results of resolvers' `resolve` methods which return `CompletableFuture`s. The compound product of these resolvers is returned to you as a single CompletableFuture. The resolvers are free to use IO operations to find a mapping. The resolvers are checked sequentially to save resources; they are not queried in parallel (Otherwise, a call to UUIDVault would trigger a burst of thread creation from multiple resolvers). Thus, once a mapping is found by one resolver, further resolvers are not called.
 
 This process may be simplified accordingly:
 
