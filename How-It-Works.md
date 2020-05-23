@@ -26,3 +26,5 @@ This process may be simplified accordingly:
 ```
 Your plugin => UUIDVault => {Multiple Resolvers}
 ```
+
+Note: If UUIDVault is not called from the main thread, and the environment does not support thread-safe access, steps #1 and #2 will simply be skipped.
