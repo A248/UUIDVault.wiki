@@ -61,3 +61,9 @@ String name = UUIDVault.get().resolveImmediately(uuid);
 The #resolve(UUID) and #resolve(String) return `CompletableFuture`s. The CompletableFuture is a powerful addition to Java 8 which gives you lots of control over code execution in concurrent environments.
 
 If you are not familiar with CompletableFuture or thread safety, please read [Futures and Thread Safety](https://github.com/A248/UUIDVault/wiki/Futures-and-Thread-Safety).
+
+### Asynchronous Calls
+
+UUIDVault is completely thread-safe and may be called concurrently. Furthermore, UUIDVault itself will *NEVER* block the calling thread.
+
+However, some environment-specific APIs (e.g., the Bukkit API) are not thread safe. When this is the case, UUIDVault will skip checking online players and the offline player cache *IF* the call is made asynchronously. It is assumed that asynchronous callers will take it upon themselves to check these resources, at the calling code's discretion, on the main thread.
