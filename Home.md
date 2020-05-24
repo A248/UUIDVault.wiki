@@ -18,6 +18,8 @@ A *mapping* is a pair of a UUID and a name. When a resolver finds a UUID for a n
 
 ### Developers
 
+[Developer Setup](https://github.com/A248/UUIDVault/wiki/Developer-Setup)
+
 [API Usage](https://github.com/A248/UUIDVault/wiki/API-Usage)
 
 [Making an Implementation](https://github.com/A248/UUIDVault/wiki/Making-an-Implementation)
