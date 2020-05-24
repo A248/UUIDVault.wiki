@@ -1,8 +1,10 @@
-Using the API is very simple. To start, you need to use Maven or Gradle for dependency management. (You can also just attach the jar, but that is discouraged)
+To start using the API, you need to use Maven or Gradle for dependency management. (You can also just attach the jar, but that is discouraged)
 
-## Setup
+# Build Tools
 
-### Maven Dependency
+## Maven
+
+### Dependency
 
 ```xml
 <dependency>
@@ -14,7 +16,7 @@ Using the API is very simple. To start, you need to use Maven or Gradle for depe
 
 Remember to replace {INSERT_LATEST_VERSION} with the latest version of UUIDVault. You can find the version in the `pom.xml` file in this repository.
 
-### Maven Repository
+### Repository
 
 ```xml
 <repository>
@@ -23,17 +25,19 @@ Remember to replace {INSERT_LATEST_VERSION} with the latest version of UUIDVault
 </repository>
 ```
 
-### Gradle
+## Gradle
 
-Follow the procedure for adding a maven dependency with gradle.
+Follow the procedure for adding a maven dependency and repository with gradle.
 
-## Javadocs
+# Javadocs
 
-The javadocs are attached to the maven artifact.
+The javadocs are attached to the maven artifact. Most IDEs allow you to easily download the javadocs and use them in your editor with the click of a button.
+
+# The API, simply explained
 
 ## Getting the instance
 
-To start programming, you need to get the UUIDVault instance. Using is the most convenient.
+To start programming, you need to get the UUIDVault instance. Using the singleton is most convenient.
 ```java
 UUIDVault uuids = UUIDVault.get();
 ```
@@ -42,9 +46,25 @@ If you refuse to use the singleton you can use environment-specific service mana
 
 ## Finding mappings
 
-### Immediately
+### Using online/offline players
 
-When you need a mapping right now:
+UUIDVault conveniently abstracts environment-specific UUID/name resolution by checking online players, as well as the offline player cache where applicable. Using UUIDVault for such 'native resolution' is optional, but to do so, use the `resolveNatively` methods:
+
+```java
+// Player name to UUID
+String name = // some player's name
+UUID uuid = UUIDVault.get().resolveNatively(name);
+
+// UUID to player name
+UUID uuid = // some UUID
+String name = UUIDVault.get().resolveNatively(uuid);
+```
+
+### Using resolvers
+
+The main purpose of UUIDVault is to combine the various fragmented UUID/name caches. There are 2 ways to take advantage of this.
+
+First, when you need a mapping right now, there are the `resolveImmediately` methods:
 
 ```java
 // Player name to UUID
@@ -56,7 +76,7 @@ UUID uuid = // some UUID
 String name = UUIDVault.get().resolveImmediately(uuid);
 ```
 
-### In the Future
+Second, there are the `resolve` methods, which not only use the results of the `resolveImmediately` methods, but go further. They perform a complete UUID or name lookup using the full power of resolvers available.
 
 The #resolve(UUID) and #resolve(String) return `CompletableFuture`s. The CompletableFuture is a powerful addition to Java 8 which gives you lots of control over code execution in concurrent environments.
 
