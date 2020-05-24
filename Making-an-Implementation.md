@@ -23,9 +23,9 @@ This is not the *instance* of your plugin. It is your plugin's *class*, e.g. `My
 
 ### Priorities
 
-In the future, if server admins desire, they will be able to configure the priority of their resolvers. If not configured, the default priority would be used.
-
 *Higher-priority resolvers are called first.* Currently, the default priority is all that matters, and there is no way to change priorities. If you don't know which default priority to use, `UUIDVaultPriority.NORMAL` is fine.
+
+In the future, if server admins desire, they will be able to configure the priority of their resolvers.
 
 ### Display Names
 
