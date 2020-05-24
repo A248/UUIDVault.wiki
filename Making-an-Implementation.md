@@ -1,4 +1,8 @@
+## Prerequisites
+
 To make a resolver implementation, implement the `UUIDResolution` interface. This is very similar to UUIDVault's methods but the specifications are slightly different. **Please take care and read the javadoc for the entire UUIDResolution class, and then for each method.**
+
+## Registration
 
 After you have implemented the interface, you need to *register your implementation*. Just call UUIDVault#register(UUIDResolution, Class, byte, String). You will need to pass:
 
@@ -7,25 +11,27 @@ After you have implemented the interface, you need to *register your implementat
 3. A byte-based default priority for your resolver
 4. An optional user friendly name (your plugin's name is recommended)
 
-**NOTICE**: *You should NOT query the Mojang API in your implementation.* If every resolver did this, the server would send several failed requests to the API and incur rate-limiting.
+### NOTICE
 
-Also, you do not need to lookup the name or uuid from the collection of online players or by using Bukkit.getPlayer – UUIDVault does this automatically.
+*You should NOT query the Mojang API in your implementation.* If every resolver did this, the server would send several failed requests to the API and incur rate-limiting.
 
-**Main class**
+Also, you do not need to lookup the name or uuid from the collection of online players, e.g. by using Bukkit.getPlayer on Bukkit.
 
-This is not the instance of your plugin. It is your plugin's class, e.g. `MyPlugin.class`
+### Main Class
 
-**Priorities**
+This is not the *instance* of your plugin. It is your plugin's *class*, e.g. `MyPlugin.class`
+
+### Priorities
 
 In the future, if server admins desire, they will be able to configure the priority of their resolvers. If not configured, the default priority would be used.
 
 *Higher-priority resolvers are called first.* Currently, the default priority is all that matters, and there is no way to change priorities. If you don't know which default priority to use, `UUIDVaultPriority.NORMAL` is fine.
 
-**Optional Display Name**
+### Display Names
 
-This may be used in the future when displayed to server admins. It's recommended to use the unique name of your plugin.
+This may be used in the future when displayed to server admins. It is recommended but not required.
 
-**Example for Spigot**
+## Example - Bukkit
 
 ```java
 public class MyPlugin extends JavaPlugin {
