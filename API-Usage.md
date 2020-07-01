@@ -7,9 +7,9 @@ UUIDVault uuids = UUIDVault.get();
 
 If you refuse to use the singleton you can use environment-specific service managers, such as the Bukkit services manager. The registration is under `UUIDVault.class`.
 
-## Using online/offline players to find UUIDs and names
+## Using online players to find UUIDs and names
 
-UUIDVault conveniently abstracts environment-specific UUID/name resolution by checking online players, as well as the offline player cache where applicable. Using UUIDVault for such 'native resolution' is optional, but to do so, use the `resolveNatively` methods:
+UUIDVault conveniently abstracts environment-specific UUID/name resolution by checking online players. Using UUIDVault for such 'native resolution' is optional, but to do so, use the `resolveNatively` methods:
 
 ```java
 // Player name to UUID
