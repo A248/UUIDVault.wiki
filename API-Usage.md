@@ -21,6 +21,8 @@ UUID uuid = // some UUID
 String name = UUIDVault.get().resolveNatively(uuid);
 ```
 
+Note that these 2 methods, unlike other UUIDVault methods, may not be thread safe. They should only be called from an async task if `UUIDVault#mustCallNativeResolutionSync` returns false (true indicates the call must be made *sync*hronously).
+
 ## Using resolvers
 
 The main purpose of UUIDVault is to combine the various fragmented UUID/name caches. You will never need to work with an individual resolver – UUIDVault will always pool their results automatically. There are 2 ways to take advantage of this.
@@ -53,7 +55,7 @@ If you are not familiar with CompletableFuture or thread safety, please read [Fu
 
 UUIDVault is completely thread-safe and may be called concurrently. Furthermore, UUIDVault itself will *NEVER* block the calling thread.
 
-However, some environment-specific APIs (e.g., the Bukkit API) are not thread safe. When this is the case, UUIDVault will skip checking online players and the offline player cache *IF* the call is made asynchronously. It is assumed that asynchronous callers will take it upon themselves to check these resources, at the calling code's discretion, on the main thread.
+However, some environment-specific APIs (e.g., the Bukkit API) are not thread safe. When this is the case, `UUIDVault#mustCallNativeResolutionSync` will be true.
 
 ### The Mojang API
 
