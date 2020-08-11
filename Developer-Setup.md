@@ -20,8 +20,8 @@ Repository:
 
 ```xml
 <repository>
-	<id>arim-repo</id>
-	<url>https://dl.cloudsmith.io/public/anand-beh/arim-repo/maven/</url>
+	<id>arim-mvn-lgpl3</id>
+	<url>https://mvn-repo.arim.space/lesser-gpl3/</url>
 </repository>
 ```
 
